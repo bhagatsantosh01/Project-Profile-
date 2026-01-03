@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santosh Bhagat - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #2c3e50;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 5px solid #667eea;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .skill-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .experience-timeline {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .experience-item {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .experience-item h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .company {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .duration {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .client-info {
+            color: #555;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+
+        .experience-item ul {
+            list-style-position: outside;
+            padding-left: 1.5rem;
+        }
+
+        .experience-item li {
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .education-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .education-item {
+            background: white;
+            padding: 2rem;
+            border-left: 4px solid #764ba2;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .education-item h3 {
+            color: #2c3e50;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .institution {
+            color: #764ba2;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .education-year {
+            color: #666;
+            font-style: italic;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-content p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .contact-item strong {
+            min-width: 100px;
+            color: #667eea;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Santosh Bhagat</h1>
+        <p>Business Analytics | Banking | AI | Digital Transformation</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <div class="profile-img">
+                <img src="profile.jpg" alt="Santosh Bhagat">
+            </div>
+            <div class="about-text">
+                <p>A Senior Analytics Product Manager with over 17 years defining and executing data-driven strategies for banking, risk, and compliance. Currently applying deep subject matter expertise to strategically define and build an advanced Agentic AI platform for a leading bank, spearheading its digital transformation efforts.</p>
+                <p style="margin-top: 1rem;">Expert in product development, machine learning applications, and business analytics. Successfully led Agile teams to launch award-winning platforms that enhance core banking functions, including AML analytics, Customer 360 visibility, and digital banking products.</p>
+                <p style="margin-top: 1rem;">Proven track record in leading high-performance teams, shaping thought leadership, and aligning data initiatives with C-suite vision. Seeking to leverage strategic insights and technical proficiency in an executive analytics leadership role.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>My Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Analytics & AI</h3>
+                <p>Business & Data Analytics, Machine Learning & AI, Intent Classification, Prompt Engineering</p>
+            </div>
+            <div class="skill-card">
+                <h3>Banking & Compliance</h3>
+                <p>Risk Management, KYC and AML Compliance, Digital Transformation</p>
+            </div>
+            <div class="skill-card">
+                <h3>Product & Development</h3>
+                <p>Product Development, API Development & Strategy, AI Integration, Workflow Automation</p>
+            </div>
+            <div class="skill-card">
+                <h3>Design & Business</h3>
+                <p>UI/UX & Dashboard Visualization, Business Development</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2>Professional Experience</h2>
+        
+        <div class="experience-timeline">
+            <div class="experience-item">
+                <h3>Lead Product Manager (Data & Business Analytics)</h3>
+                <p class="company">Thoughtworks, Bangalore</p>
+                <p class="duration">May 2021 - Present</p>
+                <ul>
+                    <li>Acted as SME and driven the strategic design and implementation of a conversational AI bot on WhatsApp that delivered a proactive human like banking experience.</li>
+                    <li>Designed and delivered a next-generation Customer Data Platform (CDP) and analytics ecosystem, enabling hyper-personalization and real-time decisioning for retail banking.</li>
+                    <li>Built a scalable AI platform using LLMs and Crew AI, integrating intelligent agents with a robust API ecosystem for efficient operations.</li>
+                    <li>Managed cross-functional teams of 30+ analysts and developers, ensuring high-quality delivery within stakeholder timelines while fostering capability building and thought leadership.</li>
+                    <li>Developed intent classification models and precise prompts to map user queries to AI agents, enhancing response accuracy and customer experience.</li>
+                    <li>Drove RFP estimations, client requirement discussions, and proposal analyses, securing multi-million-dollar engagements.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>Strategic Analytics Manager</h3>
+                <p class="company">Mu Sigma, Bangalore</p>
+                <p class="duration">October 2019 - May 2021</p>
+                <ul>
+                    <li>Directed end-to-end analytics project delivery, growing account revenue by 20% through data-driven insights.</li>
+                    <li>Mentored a team of 15+ data scientists, delivering business KPIs and visualizations that optimized global finance and R&D operations.</li>
+                    <li>Pioneered innovation in data monetization, enhancing client engagement and identifying new business opportunities worth $2M+.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>Manager (Analytics)</h3>
+                <p class="company">Accenture, Bangalore / United Kingdom</p>
+                <p class="duration">January 2011 - October 2019 (8 years 9 months)</p>
+                <p class="client-info">Client: US Based Mid-Size Bank, USA (AML Analytics & Customer 360)</p>
+                <ul>
+                    <li>Led a 12-member product development team, delivering AML Analytics-as-a-Service and Customer 360 solutions under Agile frameworks, improving compliance efficiency by 30%.</li>
+                    <li>Defined statistical models and analytics approaches aligned with business KPIs, translating alert rules into machine learning implementations.</li>
+                    <li>Oversaw requirement gathering, gap analysis, and dashboard development, ensuring seamless client onboarding and data mapping.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>Deputy Manager, E-commerce Solutions</h3>
+                <p class="company">HDFC Bank Ltd, Karnataka</p>
+                <p class="duration">February 2010 - January 2011 (12 months)</p>
+                <ul>
+                    <li>Managed B2B sales for payment gateways and mobile commerce, achieving 15% market penetration through data-driven strategies.</li>
+                    <li>Conducted market research and sales projections, launching new products that boosted revenue by 10% in one year.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>Key Relationship Manager (MT)</h3>
+                <p class="company">ICICI Prudential Life Insurance, Bangalore</p>
+                <p class="duration">July 2008 - December 2009 (18 months)</p>
+                <ul>
+                    <li>Analysed customer portfolios and led data-driven product launches, increasing lead generation by 25% from existing relationships.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2>Education</h2>
+        <div class="education-container">
+            <div class="education-item">
+                <h3>MBA (Major - Marketing, Minor - IT)</h3>
+                <p class="institution">Nirma Institute of Management, Ahmedabad</p>
+                <p class="education-year">2006 - 2008</p>
+            </div>
+            <div class="education-item">
+                <h3>B.E. (Mechanical Engineering)</h3>
+                <p class="institution">Bhilai Institute of Technology, Durg</p>
+                <p class="education-year">1999 - 2003</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <strong>Email:</strong>
+                <span>bhagatsantosh01@gmail.com</span>
+            </div>
+            <div class="contact-item">
+                <strong>Phone:</strong>
+                <span>+91-9620196264</span>
+            </div>
+            <div class="contact-item">
+                <strong>Location:</strong>
+                <span>Bangalore, Karnataka, India</span>
+            </div>
+            <div class="contact-item">
+                <strong>LinkedIn:</strong>
+                <span>https://www.linkedin.com/in/santosh-b-504882a/</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Santosh Bhagat. All rights reserved.</p>
+    </footer>
+</body>
+</html>

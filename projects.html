@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Santosh Bhagat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #2c3e50;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .intro h2 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .intro p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-content h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-content p {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tag {
+            background: #667eea;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #764ba2;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Projects</h1>
+        <p>Showcase of Key Achievements and Innovations</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#skills">Skills</a></li>
+            <li><a href="index.html#experience">Experience</a></li>
+            <li><a href="index.html#education">Education</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Main Page</a>
+
+        <div class="intro">
+            <h2>Featured Projects & Initiatives</h2>
+            <p>A collection of strategic projects demonstrating expertise in analytics, AI, banking transformation, and product innovation across various domains.</p>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-img">🤖</div>
+                <div class="project-content">
+                    <h3>Conversational AI Bot on WhatsApp</h3>
+                    <p>Strategically designed and implemented a conversational AI bot delivering proactive, human-like banking experiences on WhatsApp. Enhanced customer engagement and reduced response times by leveraging advanced NLP and intent classification.</p>
+                    <div class="project-tags">
+                        <span class="tag">AI</span>
+                        <span class="tag">NLP</span>
+                        <span class="tag">Banking</span>
+                        <span class="tag">WhatsApp</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img">📊</div>
+                <div class="project-content">
+                    <h3>Customer Data Platform (CDP)</h3>
+                    <p>Designed and delivered a next-generation CDP and analytics ecosystem enabling hyper-personalization and real-time decisioning for retail banking. Integrated multiple data sources to create unified customer profiles.</p>
+                    <div class="project-tags">
+                        <span class="tag">CDP</span>
+                        <span class="tag">Analytics</span>
+                        <span class="tag">Real-time</span>
+                        <span class="tag">Personalization</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img">🚀</div>
+                <div class="project-content">
+                    <h3>Scalable AI Platform with LLMs</h3>
+                    <p>Built a scalable AI platform using Large Language Models and Crew AI, integrating intelligent agents with a robust API ecosystem. Streamlined operations and improved efficiency through automation and intelligent decision-making.</p>
+                    <div class="project-tags">
+                        <span class="tag">LLMs</span>
+                        <span class="tag">Crew AI</span>
+                        <span class="tag">API</span>
+                        <span class="tag">Automation</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img">🛡️</div>
+                <div class="project-content">
+                    <h3>AML Analytics-as-a-Service</h3>
+                    <p>Led development of AML Analytics platform for a US-based mid-size bank, improving compliance efficiency by 30%. Implemented machine learning models for alert detection and risk assessment under Agile frameworks.</p>
+                    <div class="project-tags">
+                        <span class="tag">AML</span>
+                        <span class="tag">Compliance</span>
+                        <span class="tag">Machine Learning</span>
+                        <span class="tag">Risk</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img">👥</div>
+                <div class="project-content">
+                    <h3>Customer 360 Solution</h3>
+                    <p>Delivered comprehensive Customer 360 solution providing unified view of customer interactions, transactions, and behaviors. Enhanced cross-selling opportunities and improved customer service through data-driven insights.</p>
+                    <div class="project-tags">
+                        <span class="tag">Customer 360</span>
+                        <span class="tag">Data Integration</span>
+                        <span class="tag">Analytics</span>
+                        <span class="tag">Banking</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img">💡</div>
+                <div class="project-content">
+                    <h3>SAP Core Banking Platform</h3>
+                    <p>Led as SAP Banking functional Consultant and implemented end to end Core banking for a leading building society in UK. Managed complete banking operations transformation including deposits, loans, and customer management modules.</p>
+                    <div class="project-tags">
+                        <span class="tag">SAP</span>
+                        <span class="tag">Core Banking</span>
+                        <span class="tag">Implementation</span>
+                        <span class="tag">UK Banking</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img">📈</div>
+                <div class="project-content">
+                    <h3>Data Monetization Initiative</h3>
+                    <p>Pioneered innovation in data monetization at Mu Sigma, identifying new business opportunities worth $2M+. Enhanced client engagement through strategic analytics and insights delivery.</p>
+                    <div class="project-tags">
+                        <span class="tag">Data Strategy</span>
+                        <span class="tag">Business Growth</span>
+                        <span class="tag">Analytics</span>
+                        <span class="tag">Innovation</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img">🎯</div>
+                <div class="project-content">
+                    <h3>Digital Banking Products</h3>
+                    <p>Led development team for development of Mobile and web banking platform. Developed E-com and Bill pay platform. Launched award-winning digital banking platforms enhancing core banking functions with focus on user experience, security, and seamless integration with existing systems.</p>
+                    <div class="project-tags">
+                        <span class="tag">Digital Banking</span>
+                        <span class="tag">Mobile Banking</span>
+                        <span class="tag">E-commerce</span>
+                        <span class="tag">Bill Pay</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Santosh Bhagat. All rights reserved.</p>
+    </footer>
+</body>
+</html>
